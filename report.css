@@ -50,6 +50,8 @@
 .report-slide .november-total-card, .report-slide .november-target-card { padding: 1.7cqw 1.7cqw; display: flex; flex-direction: column; justify-content: center; border-radius: 1cqw; }
 .report-slide .november-total-card > span, .report-slide .november-target-card > span { font-size: 1.45cqw; }
 .report-slide .november-total-card > strong, .report-slide .november-target-card > strong { font-size: 6.6cqw; margin: .7cqw 0; line-height: 1; letter-spacing: -.04em; }
+.report-slide .november-total-card > strong { font-size: 7.5cqw; }
+.report-slide .november-total-card p small, .report-slide .november-target-card p small { font-size: 1em; margin-left: .15em; }
 .report-slide .november-total-card p, .report-slide .november-target-card p { font-size: 1.45cqw; line-height: 1.5; }
 .report-slide .november-start-panel { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; flex: 1.4; min-height: 0; padding: 1.8cqw; border-radius: 1cqw; gap: 1.4cqw; }
 .progress-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; }
@@ -104,6 +106,8 @@
 .alliance-month-roster ul { padding: 0; margin: 0; list-style: none; display: grid; gap: .4cqw; }
 .alliance-month-roster li { display: flex; gap: .7cqw; font-size: 1.15cqw; line-height: 1.5; }
 .alliance-month-roster .alliance-month-empty { color: var(--muted); }
+.alliance-month-roster p { font-size: max(.875rem,1.05cqw); line-height: 1.4; color: var(--muted); margin: .5cqw 0 0; }
+.alliance-month-roster li { font-size: max(1rem,1.15cqw); }
 
 /* A full page for the November membership intake and its two channels. */
 .member-intake-kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1cqw; flex-shrink: 0; }
@@ -179,6 +183,42 @@
 .association-weekly-slide .upcoming-list time { font-size: 1.05cqw; line-height: 1.4; }
 .association-weekly-slide .upcoming-list strong { font-size: 1.2cqw; line-height: 1.4; }
 .association-weekly-slide .upcoming-list span { font-size: 1.02cqw; line-height: 1.4; }
+
+.expense-detail-button { color: var(--gold); background: #163b30; border: 1px solid #567450; border-radius: .5rem; padding: .4rem .75rem; font-size: max(.875rem,1.05cqw); cursor: pointer; align-self: flex-start; margin-top: .35rem; }
+.expense-detail-button:hover { background: #20503e; }
+.expense-detail-dialog { color: var(--white); background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; width: min(44rem,92vw); max-height: 88vh; overflow: auto; }
+.expense-detail-dialog::backdrop { background: rgb(0 0 0 / .75); }
+.expense-dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.expense-dialog-heading h2 { font-size: 1.5rem; margin: 0; }
+.expense-dialog-heading button { padding: .4rem .7rem; color: var(--white); background: #1b493b; border: 1px solid var(--line); border-radius: .4rem; cursor: pointer; }
+.expense-detail-dialog p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.expense-detail-dialog table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.expense-detail-dialog th, .expense-detail-dialog td { padding: .6rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+.expense-detail-dialog tr > :last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.expense-detail-dialog tfoot { color: var(--gold); font-weight: 700; }
+
+/* December 1: time-sensitive invitations and follow-up, then activity planning. */
+.weekly-december-slide .weekly-highlight-card p,
+.weekly-december-slide .weekly-highlight-card p.weekly-highlight-em,
+.association-events-slide .weekly-highlight-card p,
+.association-events-slide .weekly-highlight-card p.weekly-highlight-em { font-size: max(1rem,1.25cqw); line-height: 1.4; margin: .25cqw 0; }
+.weekly-december-slide .weekly-highlight-card h3 { font-size: max(1.125rem,1.5cqw); line-height: 1.3; }
+.weekly-december-slide .weekly-highlight-card { padding: 1.1cqw 1.2cqw; }
+.weekly-december-slide .membership-summary-card .weekly-highlight-number,
+.weekly-december-slide .guangzhou-status-card .weekly-highlight-number,
+.weekly-december-slide .miaoli-status-card .weekly-highlight-number { font-size: 4.5cqw; margin: .65cqw 0 .1cqw; }
+.craft-lecture-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 1.3cqw; align-items: center; margin-top: .7cqw; }
+.weekly-december-slide .craft-lecture-card .weekly-highlight-number { font-size: 6.4cqw; }
+.weekly-december-slide .craft-lecture-card .weekly-highlight-number small { font-size: .3em; margin-left: .3em; }
+.association-events-slide .weekly-highlight-card { padding: 1.1cqw 1.2cqw; }
+.association-events-slide .weekly-highlight-card h3 { font-size: max(1.125rem,1.55cqw); line-height: 1.3; }
+.association-events-slide .weekly-highlight-top b,
+.weekly-december-slide .weekly-highlight-top b { font-size: max(.875rem,1.05cqw); }
+.association-events-slide .weekly-highlight-top span,
+.weekly-december-slide .weekly-highlight-top span { font-size: max(.875rem,1.15cqw); }
+.association-events-slide .scheduled-event-card h3 { margin: .8cqw 0 .6cqw; }
+.association-events-slide .annual-expense-card .weekly-highlight-mini p span { font-size: max(.875rem,1.05cqw); }
+.association-events-slide .annual-expense-card .weekly-highlight-number { font-size: 4.7cqw; }
 
 .report-footer { position: fixed; left: 2vw; right: 2vw; bottom: 1.4vh; display: flex; justify-content: space-between; align-items: end; color: #a4beb4; font-size: clamp(10px,.8vw,15px); pointer-events: none; }
 .report-footer > span { display: grid; gap: .25em; }
@@ -295,6 +335,24 @@
   .association-weekly-slide .upcoming-list time { font-size: 13px; }
   .association-weekly-slide .upcoming-list strong { font-size: 16px; }
   .association-weekly-slide .upcoming-list span { font-size: 13px; }
+  .report-slide .november-total-card > strong { font-size: 64px; }
+  .craft-lecture-layout { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  .weekly-december-slide .weekly-highlight-card,
+  .association-events-slide .weekly-highlight-card { padding: 20px; }
+  .weekly-december-slide .weekly-highlight-card p,
+  .weekly-december-slide .weekly-highlight-card p.weekly-highlight-em,
+  .association-events-slide .weekly-highlight-card p,
+  .association-events-slide .weekly-highlight-card p.weekly-highlight-em { font-size: 16px; line-height: 1.5; margin: 8px 0; }
+  .weekly-december-slide .weekly-highlight-card h3,
+  .association-events-slide .weekly-highlight-card h3 { font-size: 20px; }
+  .weekly-december-slide .membership-summary-card .weekly-highlight-number,
+  .weekly-december-slide .guangzhou-status-card .weekly-highlight-number,
+  .weekly-december-slide .miaoli-status-card .weekly-highlight-number,
+  .weekly-december-slide .craft-lecture-card .weekly-highlight-number,
+  .association-events-slide .annual-expense-card .weekly-highlight-number { font-size: 52px; margin-top: 16px; }
+  .association-events-slide .annual-expense-card .weekly-highlight-mini p span { font-size: 12px; }
+  .association-events-slide .weekly-highlight-grid { grid-template-rows: auto; }
+  .alliance-month-roster p { font-size: 14px; margin-top: 8px; }
   .report-footer { position: static; padding: 8px 20px 24px; font-size: 11px; }
 }
 

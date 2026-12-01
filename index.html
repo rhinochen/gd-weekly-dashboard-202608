@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#061b18">
   <title>營運部週會即時儀表板</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="report.css?v=20261124-1">
+  <link rel="stylesheet" href="report.css?v=20261201-1">
 </head>
 <body>
   <main class="deck">
@@ -94,36 +94,36 @@
 
     <section class="slide" data-title="11月業績">
       <header class="slide-header">
-        <div class="section-name"><span>01</span><strong>11 月目標與目前業績</strong></div>
-        <div class="page-meta"><strong id="novReportDate">截至 2026/11/24</strong></div>
+        <div class="section-name"><span>01</span><strong>11 月實績與目標達成</strong></div>
+        <div class="page-meta"><strong id="novReportDate">11 月業績｜資料更新 2026/11/30</strong></div>
       </header>
       <div class="page-title compact">
         <p>11 月業績｜目標與目前進度</p>
-        <h2>11 月業績進度</h2>
+        <h2>11 月業績成果</h2>
       </div>
 
       <div class="november-target-hero">
         <article class="november-total-card">
-          <span>11 月總目標</span>
-          <strong id="novTotalTarget">95<small>萬</small></strong>
-          <p>目前業績 <b id="novCurrentTotal">0 萬</b>｜達成 <b id="novCurrentRate">0%</b></p>
+          <span>11 月總業績</span>
+          <strong id="novCurrentTotal">159.7<small>萬</small></strong>
+          <p>目標 <b id="novTotalTarget">95<small>萬</small></b>｜達成 <b id="novCurrentRate">168.1%</b></p>
         </article>
         <article class="november-target-card is-gold">
-          <span>認證目標</span>
-          <strong id="novCertTarget">55<small>萬</small></strong>
-          <p id="novCertCurrent">目前 0 萬</p>
+          <span>認證實績</span>
+          <strong id="novCertCurrent">88.6<small>萬</small></strong>
+          <p>目標 <b id="novCertTarget">55<small>萬</small></b></p>
         </article>
         <article class="november-target-card is-blue">
-          <span>行銷目標</span>
-          <strong id="novMarketingTarget">40<small>萬</small></strong>
-          <p id="novMarketingCurrent">目前 0 萬</p>
+          <span>行銷實績</span>
+          <strong id="novMarketingCurrent">71.2<small>萬</small></strong>
+          <p>目標 <b id="novMarketingTarget">40<small>萬</small></b></p>
         </article>
       </div>
 
       <article class="november-start-panel">
         <div class="progress-panel-heading">
-          <div><span>本月達成進度</span><strong id="novStatusText">本月尚無業績入帳</strong></div>
-          <div class="total-progress"><strong id="novProgressRing">0%</strong><span>總達成率</span></div>
+          <div><span>11 月達成進度</span><strong id="novStatusText">超越 11 月目標 64.7 萬</strong></div>
+          <div class="total-progress"><strong id="novProgressRing">168.1%</strong><span>總達成率</span></div>
         </div>
         <div id="novRevenueProgress" class="revenue-progress-list"></div>
       </article>
@@ -238,15 +238,20 @@
         <article class="alliance-kpi-panel">
           <div class="alliance-kpi-grid alliance-kpi-grid-current">
             <section class="is-month-new">
-              <span>11 月新增合作</span>
+              <span>11 月已確認新增</span>
               <strong id="allianceMonthNewCount">+2<small>位</small></strong>
               <p id="allianceMonthNewNote">11 月新增特約夥伴｜11/17 週會確認</p>
             </section>
             <section>
-              <span>累計合作名冊</span>
+              <span>合作名冊（不含未簽）</span>
               <strong id="allianceJoinedCount">—<small>家</small></strong>
               <p>即時同步有效合作公司</p>
             </section>
+          </div>
+          <div class="alliance-month-roster">
+            <h3>名冊最新兩筆</h3>
+            <ul id="allianceRecentEntries"></ul>
+            <p id="allianceUnsignedNote"></p>
           </div>
         </article>
         <article class="alliance-region-panel">
@@ -525,7 +530,7 @@
           </div>
         </article>
       </div>
-      <p class="member-intake-note">秘書統計截至 11/16：252 家／283 位｜個人 221 家・團體 31 家；本梯次 12 家／14 位為同一份名單</p>
+      <p class="member-intake-note">統計截至 12/01：252 家／283 位｜個人 221 家・團體 31 家（62 位）</p>
     </section>
 
     <section class="slide" data-title="本週重點">
@@ -613,6 +618,56 @@
           <p>山林希家具有限公司｜陳韻如</p>
           <p class="weekly-highlight-em">9/16 拜訪理事長武哥</p>
           <p>後續合作方向持續確認</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide association-events-slide" data-title="活動與結算">
+      <header class="slide-header">
+        <div class="section-name"><span>05</span><strong>協會活動與年度盛會結算</strong></div>
+        <div class="page-meta"><strong>2026/12/01 週報｜活動安排與結算待辦</strong></div>
+      </header>
+      <div class="page-title compact"><h2>接下來的活動與結算</h2></div>
+      <div class="weekly-highlight-grid">
+        <article class="weekly-highlight-card is-green scheduled-event-card">
+          <div class="weekly-highlight-top"><span>12/18（五）</span><b>24 位報名</b></div>
+          <h3>增能知識分享會</h3>
+          <p class="weekly-highlight-em">14:00｜台北內湖</p>
+          <p>設計產業的定價權<br>漂亮只是第一步：AI 設計提案實戰</p>
+          <p>內湖路一段306號10樓之2</p>
+        </article>
+        <article class="weekly-highlight-card is-blue scheduled-event-card">
+          <div class="weekly-highlight-top"><span>12/23（三）</span><b>南區活動</b></div>
+          <h3>南區獎勵活動</h3>
+          <p class="weekly-highlight-em">14:30 Open House＋廠商分享</p>
+          <p>17:30 晚餐交流</p>
+          <p>會員 NT$500<br>非會員 NT$1,500</p>
+        </article>
+        <article class="weekly-highlight-card is-gold scheduled-event-card">
+          <div class="weekly-highlight-top"><span>2027/01/06（三）</span><b>規劃 40 位</b></div>
+          <h3>台北建材中心參訪暨分享會</h3>
+          <p>分 2 組參訪｜晚餐：龍都飯店</p>
+          <p>會員 NT$800／非會員 NT$1,800</p>
+          <p class="weekly-highlight-em">繳納2027年費＋出席當日餐會<br>即可領取餐費退款</p>
+        </article>
+        <article class="weekly-highlight-card is-gold is-wide annual-expense-card">
+          <div class="weekly-highlight-top"><span>2026 年度盛會・支出結算</span><b>含估列費用</b></div>
+          <div class="weekly-highlight-dual">
+            <div><strong class="weekly-highlight-number">57.21<small>萬</small></strong><h3>已知／估列支出 NT$572,116</h3></div>
+            <div class="weekly-highlight-mini">
+              <p><b>156<small>位</small></b><span>總出席人數</span></p>
+              <p><b>21<small>位</small></b><span>免費貴賓／授獎人</span></p>
+              <p><b>135<small>位</small></b><span>活動計費人數</span></p>
+            </div>
+          </div>
+          <p>每位計費者約 NT$4,238；背板／印刷 NT$20,000 為估列</p>
+          <button class="expense-detail-button" id="expenseDetailButton" type="button">查看支出明細</button>
+        </article>
+        <article class="weekly-highlight-card is-gold settlement-pending-card">
+          <div class="weekly-highlight-top"><span>年度盛會・結算待辦</span><b>2 項待補</b></div>
+          <h3>補齊費用後完成結算</h3>
+          <p class="weekly-highlight-em">工作人員餐食<br>工作人員加班費</p>
+          <p>待上述 2 項費用補齊後<br>完成年度盛會最終收支結算</p>
         </article>
       </div>
     </section>
@@ -781,8 +836,26 @@
     </section>
   </main>
 
+  <dialog id="expenseDetailDialog" class="expense-detail-dialog" aria-labelledby="expenseDetailTitle">
+    <div class="expense-dialog-heading"><h2 id="expenseDetailTitle">2026 年度盛會支出明細</h2><form method="dialog"><button type="submit" aria-label="關閉支出明細">關閉</button></form></div>
+    <p>總出席 156 位｜免費 21 位｜計費 135 位</p>
+    <table><thead><tr><th scope="col">費用項目</th><th scope="col">金額（元）</th></tr></thead><tbody>
+      <tr><td>W Hotel</td><td>485,441</td></tr>
+      <tr><td>燈箱</td><td>18,900</td></tr>
+      <tr><td>獎盃</td><td>24,000</td></tr>
+      <tr><td>攝影組</td><td>3,033</td></tr>
+      <tr><td>行政組</td><td>1,757</td></tr>
+      <tr><td>副總召</td><td>2,535</td></tr>
+      <tr><td>杯袋</td><td>15,750</td></tr>
+      <tr><td>杯袋外盒</td><td>700</td></tr>
+      <tr><td>主視覺背板、印刷輸出（估）</td><td>20,000</td></tr>
+    </tbody><tfoot><tr><th scope="row">已知／估列支出合計</th><td>572,116</td></tr></tfoot></table>
+    <p>平均每位計費者約 4,238 元（572,116 ÷ 135）</p>
+    <p>待補費用：工作人員餐食、工作人員加班費<br>補齊後完成最終收支結算</p>
+  </dialog>
+
   <footer class="report-footer">
-    <span>GD 營運週會 <b>2026/11/24（二）09:00</b></span>
+    <span>GD 營運週會 <b>2026/12/01（二）09:00</b></span>
     <div role="status" aria-live="polite"><span id="sheetSyncState">業績｜等待同步</span><span id="allianceSyncState">聯盟｜等待同步</span></div>
   </footer>
 
@@ -795,7 +868,7 @@
     <button id="downloadPdfButton" type="button">下載本週 PDF</button>
   </nav>
   <div class="data-status" id="dataStatus">正在同步 ai2026</div>
-  <script src="app.js?v=20261124-1"></script>
-  <script src="override.js?v=20261124-1"></script>
+  <script src="app.js?v=20261201-1"></script>
+  <script src="override.js?v=20261201-1"></script>
 </body>
 </html>
