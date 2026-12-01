@@ -141,6 +141,34 @@ function updateNovemberStartSlide() {
   ]);
 }
 
+function updateAnnualGoalSlide() {
+  const annualActual = rows.reduce((sum, row) => sum + numeric(row[21]), 0);
+  const rate = pct(annualActual, ANNUAL_TARGET, 1);
+  const gap = ANNUAL_TARGET - annualActual;
+  const december = rows.find((row) => numeric(row[0]) === 12) || [];
+  const money = (amount) => `${(amount / 10000).toLocaleString("zh-TW", { maximumFractionDigits: 2 })}<small>萬</small>`;
+
+  update("yearGoalRate", `${rate}<small>%</small>`, true);
+  update("yearGoalActual", money(annualActual), true);
+  update("yearGoalTarget", money(ANNUAL_TARGET), true);
+  update("yearGoalGap", money(Math.abs(gap)), true);
+  update("yearGoalGapLabel", gap >= 0 ? "距離全年目標尚差" : "已超越全年目標");
+  update("decGoalTotal", money(numeric(december[17])), true);
+  update("decGoalCert", money(numeric(december[6])), true);
+  update("decGoalMarketing", money(numeric(december[11])), true);
+  const progress = document.getElementById("yearGoalProgress");
+  if (progress) {
+    progress.setAttribute("aria-valuenow", Math.min(100, Math.max(0, rate)));
+    progress.setAttribute("aria-valuetext", `已達成 ${rate}%`);
+  }
+  const fill = document.getElementById("yearGoalProgressFill");
+  if (fill) fill.style.width = `${Math.min(100, Math.max(0, rate))}%`;
+  const date = sheetLastSyncedAt
+    ? new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(sheetLastSyncedAt)
+    : "2026/12/01";
+  update("yearGoalSource", `2026 年度｜${sheetLastSyncedAt ? "業績表同步" : "備份資料"} ${date}`);
+}
+
 function updateQuarterDiagnosisSlide() {
   const years = [
     { label:"2024", col:8, className:"y2024" },
@@ -511,6 +539,7 @@ renderDashboard = function () {
   updateSeptemberCloseSlide();
   updateOctoberCloseSlide();
   updateNovemberStartSlide();
+  updateAnnualGoalSlide();
   updateQuarterDiagnosisSlide();
   updateAllianceOverviewSlide();
   updateWeeklyHighlightSlide();
@@ -543,4 +572,4 @@ document.getElementById("expenseDetailButton")?.addEventListener("click", () => 
 document.getElementById("expenseDetailDialog")?.addEventListener("keydown", (event) => {
   event.stopPropagation();
 });
-status("週報已更新：12/01 週會｜11月業績成果與協會最新進度");
+status("週報已更新：12/01 週會｜12月目標、年度達成與協會進度");

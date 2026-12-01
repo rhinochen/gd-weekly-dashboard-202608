@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#061b18">
   <title>營運部週會即時儀表板</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="report.css?v=20261201-1">
+  <link rel="stylesheet" href="report.css?v=20261201-2">
 </head>
 <body>
   <main class="deck">
@@ -127,6 +127,38 @@
         </div>
         <div id="novRevenueProgress" class="revenue-progress-list"></div>
       </article>
+    </section>
+
+    <section class="slide annual-goal-slide" data-title="12月與全年目標">
+      <header class="slide-header">
+        <div class="section-name"><span>02</span><strong>12 月目標與年度達成</strong></div>
+        <div class="page-meta"><strong id="yearGoalSource">2026 年度｜截至 2026/12/01</strong></div>
+      </header>
+      <div class="page-title compact"><h2>12 月目標・全年達成進度</h2></div>
+      <div class="annual-goal-layout">
+        <article class="annual-goal-panel">
+          <div class="annual-goal-heading"><h3>2026 全年達成率</h3><span>總業績</span></div>
+          <strong class="annual-goal-rate" id="yearGoalRate">94.1<small>%</small></strong>
+          <div class="annual-goal-track" id="yearGoalProgress" role="progressbar" aria-label="2026 全年業績達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94.1" aria-valuetext="已達成 94.1%">
+            <i id="yearGoalProgressFill" style="width:94.1%"></i>
+          </div>
+          <div class="annual-goal-amounts">
+            <div><span>年度累計業績</span><strong id="yearGoalActual">1,364.35<small>萬</small></strong></div>
+            <div><span>全年總目標</span><strong id="yearGoalTarget">1,450<small>萬</small></strong></div>
+          </div>
+          <div class="annual-goal-gap"><span id="yearGoalGapLabel">距離全年目標尚差</span><strong id="yearGoalGap">85.65<small>萬</small></strong></div>
+        </article>
+        <article class="december-goal-panel">
+          <div class="annual-goal-heading"><h3>12 月總目標</h3><span>2026 / 12</span></div>
+          <strong class="december-goal-total" id="decGoalTotal">227<small>萬</small></strong>
+          <div class="december-goal-split">
+            <section class="is-gold"><span>認證目標</span><strong id="decGoalCert">187<small>萬</small></strong></section>
+            <section class="is-blue"><span>行銷目標</span><strong id="decGoalMarketing">40<small>萬</small></strong></section>
+          </div>
+          <p>12 月目標依認證與行銷分項推進</p>
+        </article>
+      </div>
+      <p class="annual-goal-note">年度達成率＝年度累計總業績 ÷ 全年總目標｜金額單位：新臺幣</p>
     </section>
 
     <section class="slide" data-title="認證趨勢">
@@ -862,13 +894,13 @@
   <nav class="deck-controls" aria-label="簡報控制">
     <button id="prevButton" type="button" aria-label="上一頁">←</button>
     <div id="slideDots"></div>
-    <span><b id="currentSlide">1</b> / <b id="totalSlides">4</b></span>
+    <span><b id="currentSlide">1</b> / <b id="totalSlides">6</b></span>
     <button id="nextButton" type="button" aria-label="下一頁">→</button>
     <button id="fullscreenButton" type="button">全螢幕</button>
     <button id="downloadPdfButton" type="button">下載本週 PDF</button>
   </nav>
   <div class="data-status" id="dataStatus">正在同步 ai2026</div>
-  <script src="app.js?v=20261201-1"></script>
-  <script src="override.js?v=20261201-1"></script>
+  <script src="app.js?v=20261201-2"></script>
+  <script src="override.js?v=20261201-2"></script>
 </body>
 </html>

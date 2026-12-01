@@ -63,6 +63,34 @@
 .november-start-panel .revenue-progress-list { grid-template-columns: 1fr; gap: 1.4cqw; margin-bottom: .5cqw; }
 .november-start-panel .revenue-progress-track { height: 1cqw; }
 
+/* December targets and cumulative annual achievement. */
+.annual-goal-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.2cqw; flex: 1; min-height: 0; }
+.annual-goal-panel, .december-goal-panel { border: 1px solid var(--line); border-radius: 1cqw; padding: 1.8cqw; background: #0c2924; display: flex; flex-direction: column; gap: 1.1cqw; min-width: 0; }
+.annual-goal-panel { border-top: .35cqw solid var(--green); }
+.december-goal-panel { border-top: .35cqw solid var(--gold); }
+.annual-goal-heading { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; }
+.annual-goal-heading h3 { margin: 0; font-size: max(1.125rem,1.7cqw); }
+.annual-goal-heading > span { color: var(--muted); font-size: max(.875rem,1.1cqw); }
+.annual-goal-rate, .december-goal-total { display: block; font-size: 9cqw; letter-spacing: -.045em; line-height: 1.05; margin: auto 0 .5cqw; }
+.annual-goal-rate { color: var(--green); }
+.december-goal-total { color: var(--gold); font-size: 10cqw; }
+.annual-goal-layout strong > small { font-size: .3em; margin-left: .3em; letter-spacing: 0; }
+.annual-goal-track { height: 1cqw; min-height: 10px; background: #21463d; border-radius: 99px; overflow: hidden; }
+.annual-goal-track i { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+.annual-goal-amounts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1cqw; margin: .5cqw 0; }
+.annual-goal-amounts span, .december-goal-split span { display: block; color: var(--muted); font-size: max(1rem,1.4cqw); }
+.annual-goal-amounts strong { display: block; margin-top: .5cqw; font-size: 3.1cqw; line-height: 1.2; }
+.annual-goal-gap { border-top: 1px solid var(--line); padding-top: 1cqw; display: flex; justify-content: space-between; align-items: center; gap: 1cqw; margin-top: auto; }
+.annual-goal-gap > span { font-size: max(1rem,1.4cqw); }
+.annual-goal-gap strong { color: var(--gold); font-size: 3.5cqw; }
+.december-goal-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; margin-top: auto; }
+.december-goal-split > section { padding: 1.2cqw; border: 1px solid var(--line); border-radius: .7cqw; background: #113630; }
+.december-goal-split strong { display: block; font-size: 4.7cqw; margin-top: .5cqw; }
+.december-goal-split .is-gold strong { color: var(--gold); }
+.december-goal-split .is-blue strong { color: var(--blue); }
+.december-goal-panel > p, .annual-goal-note { margin: 0; color: var(--muted); font-size: max(.875rem,1.1cqw); line-height: 1.5; }
+.annual-goal-note { flex-shrink: 0; }
+
 /* Alliance: the total is primary, with historical additions and pending below. */
 .report-slide .alliance-overview-layout { flex: 1; min-height: 0; height: auto; grid-template-columns: .8fr 1.55fr; gap: 1cqw; }
 .report-slide .alliance-kpi-panel, .report-slide .alliance-region-panel { padding: 1.5cqw; border-radius: 1cqw; min-height: 0; }
@@ -353,6 +381,22 @@
   .association-events-slide .annual-expense-card .weekly-highlight-mini p span { font-size: 12px; }
   .association-events-slide .weekly-highlight-grid { grid-template-rows: auto; }
   .alliance-month-roster p { font-size: 14px; margin-top: 8px; }
+  .annual-goal-layout { grid-template-columns: 1fr; gap: 16px; }
+  .annual-goal-panel, .december-goal-panel { border-radius: 12px; padding: 20px; gap: 18px; border-top-width: 4px; }
+  .annual-goal-heading { gap: 12px; }
+  .annual-goal-heading h3 { font-size: 20px; }
+  .annual-goal-heading > span { font-size: 14px; }
+  .annual-goal-rate, .december-goal-total { font-size: 76px; margin: 4px 0; }
+  .annual-goal-amounts { gap: 12px; margin: 4px 0; }
+  .annual-goal-amounts span, .december-goal-split span { font-size: 16px; }
+  .annual-goal-amounts strong { font-size: 28px; margin-top: 8px; }
+  .annual-goal-gap { padding-top: 16px; gap: 12px; }
+  .annual-goal-gap > span { font-size: 16px; }
+  .annual-goal-gap strong { font-size: 30px; white-space: nowrap; }
+  .december-goal-split { gap: 12px; }
+  .december-goal-split > section { padding: 14px; border-radius: 10px; }
+  .december-goal-split strong { font-size: 42px; margin-top: 8px; }
+  .december-goal-panel > p, .annual-goal-note { font-size: 14px; }
   .report-footer { position: static; padding: 8px 20px 24px; font-size: 11px; }
 }
 
@@ -364,4 +408,7 @@
   .revenue-progress-track { background: #d8e5df !important; }
   .revenue-progress-track b { background: #102f25 !important; }
   .report-slide .november-start-panel { background: white !important; }
+  .annual-goal-panel, .december-goal-panel, .december-goal-split > section { background: white !important; }
+  .annual-goal-track { background: #d8e5df !important; }
+  .annual-goal-track i { background: #007a55 !important; }
 }
