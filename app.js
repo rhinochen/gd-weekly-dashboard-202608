@@ -13,81 +13,83 @@ const CERT_REMAINING_WEIGHTS = {
 };
 
 const fallbackRows = [
-  ["1",9,"",8,2,12,400000,112000,569500,329600,407800,500000,0,397300,300000,99500,"1月",900000,112000,966800,629600,507300,"0.5636666667"],
-  ["2",7,"",9,3,6,350000,126000,215000,520200,484600,500000,235000,581000,375000,199500,"2月",850000,361000,796000,895200,684100,"0.8048235294"],
-  ["3",15,"",7,12,20,950000,680350,773300,472500,696100,500000,11300,518600,522000,862100,"3月",1450000,691650,1291900,994500,1558200,"1.07462069"],
-  ["4",15,"",19,7,11,1050000,355950,715000,907500,1190600,500000,213600,528000,84000,726000,"4月",1550000,569550,1243000,991500,1916600,"1.236516129"],
-  ["5",18,"",15,12,20,1400000,552350,1018700,896000,572500,500000,86400,1033500,174500,457500,"5月",1900000,638750,2052200,1070500,1030000,"0.5421052632"],
-  ["6",16,"",8,11,23,1250000,538150,1049200,448700,959300,0,48000,387500,898000,447900,"6月",1250000,586150,1436700,1346700,1407200,"1.12576"],
-  ["7",14,"",10,11,14,1200000,496500,900500,481000,426400,0,84000,192800,446000,298000,"7月",1200000,580500,1093300,927000,724400,"0.6036666667"],
-  ["8",20,"",18,13,21,1400000,603200,961385,870200,425000,0,497000,145500,742500,1049000,"8月",1400000,1100200,1106885,1612700,1474000,"1.052857143"],
-  ["9",19,"",16,11,22,870000,537100,597355,1092000,616100,400000,236000,580000,253000,951000,"9月",1270000,773100,1177355,1345000,1567100,"1.233937008"],
-  ["10",14,"",16,6,14,420000,242000,496500,710600,500200,400000,128000,20100,644000,649000,"10月",820000,370000,516600,1354600,1149200,"1.401463415"],
-  ["11",17,"",9,17,18,550000,613700,660490,420900,913900,400000,192400,135000,781000,711500,"11月",950000,806100,795490,1201900,1625400,"1.710947368"],
-  ["12",36,"",41,26,29,1870000,1047500,1015100,1982470,0,400000,1265000,1020000,1287000,0,"12月",2270000,2312500,2035100,3269470,0,"0"]
+  ["1",9,9,8,2,12,400000,112000,569500,329600,407800,500000,0,397300,300000,99500,"1月",900000,112000,966800,629600,507300,"0.5636666667"],
+  ["2",7,11,9,3,6,350000,126000,215000,520200,484600,500000,235000,581000,375000,199500,"2月",850000,361000,796000,895200,684100,"0.8048235294"],
+  ["3",15,15,7,12,20,950000,680350,773300,472500,696100,500000,11300,518600,522000,862100,"3月",1450000,691650,1291900,994500,1558200,"1.0746206897"],
+  ["4",15,25,19,7,11,1050000,355950,715000,907500,1190600,500000,213600,528000,84000,726000,"4月",1550000,569550,1243000,991500,1916600,"1.236516129"],
+  ["5",18,14,15,12,20,1400000,552350,1018700,896000,572500,500000,86400,1033500,174500,457500,"5月",1900000,638750,2052200,1070500,1030000,"0.5421052632"],
+  ["6",16,23,8,11,23,1250000,538150,1049200,448700,959300,0,48000,387500,898000,447900,"6月",1250000,586150,1436700,1346700,1407200,"1.12576"],
+  ["7",14,10,10,11,14,1200000,496500,900500,481000,426400,0,84000,192800,446000,298000,"7月",1200000,580500,1093300,927000,724400,"0.6036666667"],
+  ["8",20,10,18,13,21,1400000,603200,961385,870200,425000,0,497000,145500,742500,1049000,"8月",1400000,1100200,1106885,1612700,1474000,"1.0528571429"],
+  ["9",19,12,16,11,22,870000,537100,597355,1092000,616100,400000,236000,580000,253000,951000,"9月",1270000,773100,1177355,1345000,1567100,"1.2339370079"],
+  ["10",14,12,16,6,14,420000,242000,496500,710600,500200,400000,128000,20100,644000,649000,"10月",820000,370000,516600,1354600,1149200,"1.4014634146"],
+  ["11",17,21,9,17,18,550000,613700,660490,420900,1070900,400000,192400,135000,781000,711500,"11月",950000,806100,795490,1201900,1782400,"1.8762105263"],
+  ["12",36,3,41,26,29,1870000,1047500,1015100,1982470,161000,400000,1265000,1020000,1287000,0,"12月",2270000,2312500,2035100,3269470,161000,"0.0709251101"]
 ];
 
 let rows = fallbackRows;
 let sheetLastSyncedAt = null;
 let allianceLastSyncedAt = null;
-let contractData = { newSent: 31, newSigned: 10, newTarget: 10, dualSent: 0, dualSigned: 0, pendingAmount: 880000 };
+let contractData = { newSent: 31, newSigned: 10, newTarget: 10, dualSent: 0, dualSigned: 0, pendingAmount: 944700 };
 let alliancePartners = [
-  {"number":1,"status":"","region":"新北","designer":"王國珮","company":"Funz房飾-麗正室內裝修規劃企業","joinedMonth":null,"period":"6月","pending":false},
-  {"number":2,"status":"","region":"台北","designer":"林郁萱","company":"回醞空間設計有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":3,"status":"","region":"新北","designer":"彭聖文","company":"聖禾空間整合有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":4,"status":"","region":"新竹","designer":"陳鈺境","company":"若隅室內裝修設計有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":5,"status":"","region":"台中","designer":"廖哲偉","company":"皇悅室內裝修設計有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":6,"status":"","region":"台中","designer":"郭方雄","company":"室禾室內裝修設計有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":7,"status":"","region":"台北","designer":"張苡璿","company":"碩謹室內裝修設計有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":8,"status":"","region":"台北","designer":"吳東欣","company":"沐筑室內裝修設計有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":9,"status":"","region":"宜蘭","designer":"陳秉誠","company":"禾玥室內裝修空間設計","joinedMonth":null,"period":"6月","pending":false},
-  {"number":10,"status":"","region":"高雄","designer":"陳慧貞","company":"禾朵室內設計工作室","joinedMonth":null,"period":"6月","pending":false},
-  {"number":11,"status":"","region":"台北","designer":"韋念均","company":"念念國際室內裝修有限公司","joinedMonth":null,"period":"6月","pending":false},
-  {"number":12,"status":"","region":"桃園市","designer":"邱雅琳","company":"宏冠室內裝修⼯程有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":13,"status":"","region":"台北","designer":"李翎","company":"三點水室內裝修設計工作室","joinedMonth":null,"period":"7月","pending":false},
-  {"number":14,"status":"","region":"台北","designer":"蔡秋梅","company":"渾天室內裝修設計工程有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":15,"status":"","region":"台北","designer":"余珦瑀","company":"木象室內設計有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":16,"status":"","region":"台北","designer":"葉政寬","company":"寬本設計有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":17,"status":"","region":"新竹","designer":"劉昱興","company":"藝竹青室內裝修有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":18,"status":"","region":"台南","designer":"陳冠硯","company":"本木子室內裝修設計工程有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":19,"status":"","region":"桃園市","designer":"林志豪","company":"巧居室內裝修創意製作工程","joinedMonth":null,"period":"7月","pending":false},
-  {"number":21,"status":"資料待補","region":"宜蘭","designer":"陳皓澤","company":"寬月室內裝修設計股份有限公司","joinedMonth":null,"period":"7月","pending":true},
-  {"number":22,"status":"","region":"台南","designer":"賴青珮","company":"里唯室內裝修有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":23,"status":"","region":"台北","designer":"林宏諺","company":"有偶室內裝修股份有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":24,"status":"","region":"高雄","designer":"吳梓樂","company":"金莎室內裝修工程有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":25,"status":"","region":"新竹","designer":"陳姿諭","company":"淞雲室內裝修設計有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":26,"status":"","region":"桃園市","designer":"曾稚喻","company":"宸石設計室內裝修企業有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":27,"status":"","region":"新北","designer":"林呂世鈞","company":"綠裝舍室內裝修有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":28,"status":"","region":"桃園市","designer":"洪漢青","company":"嶼青空間整合工程","joinedMonth":null,"period":"7月","pending":false},
-  {"number":31,"status":"","region":"高雄","designer":"李屏滙","company":"澄子室內裝修設計有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":32,"status":"","region":"桃園市","designer":"邱議萱","company":"築序室內裝修有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":33,"status":"","region":"台南","designer":"張家賓","company":"祈⾀室內裝修設計有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":34,"status":"","region":"台中","designer":"陳建榮","company":"睛點室內裝修設計有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":35,"status":"","region":"台北","designer":"林錦賢","company":"原季室內裝修有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":36,"status":"","region":"桃園市","designer":"王仲平","company":"繹芯空間設計室內裝修股份有限公司","joinedMonth":null,"period":"7月","pending":false},
-  {"number":37,"status":"","region":"桃園市","designer":"胡筱羚","company":"執有設計","joinedMonth":null,"period":"8月","pending":false},
-  {"number":38,"status":"","region":"台中","designer":"兵欣怡","company":"路亞設計室內裝修工作室","joinedMonth":null,"period":"8月","pending":false},
-  {"number":39,"status":"","region":"高雄","designer":"黃伊罄","company":"方品室內裝修設計工程有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":41,"status":"","region":"高雄","designer":"邱啟豪","company":"覓蜜營造有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":43,"status":"","region":"台北","designer":"楊勍崧","company":"朗旭室內裝修工程有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":44,"status":"","region":"台北","designer":"林予博","company":"禾瑞室內裝修設計有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":45,"status":"","region":"台中","designer":"石淑燕","company":"唯逸室內裝修設計有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":46,"status":"","region":"台中","designer":"簡佩宸","company":"沐光寓室內裝修有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":47,"status":"","region":"桃園市","designer":"孫溱孺","company":"寸筑設計室內裝修有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":48,"status":"","region":"台北","designer":"許祐承","company":"優瑪設計工程有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":49,"status":"","region":"高雄","designer":"蕭宜涵","company":"睿奇創意空間室內裝修有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":50,"status":"","region":"台中","designer":"張耀溪","company":"伊杰室內裝修設計⼯程有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":51,"status":"","region":"台中","designer":"林冠宇","company":"尚逸室內裝修設計工程有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":52,"status":"","region":"高雄","designer":"吳宜哲","company":"哲思室內裝修設計","joinedMonth":null,"period":"8月","pending":false},
-  {"number":53,"status":"","region":"新竹","designer":"莊佩諭","company":"築硯聯合開發室內裝修設計有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":54,"status":"","region":"新竹","designer":"李尚凡","company":"幸福構本國際企業股份有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":55,"status":"","region":"新北","designer":"陳彥光","company":"濰光設計室內裝修有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":56,"status":"","region":"高雄","designer":"施映廷","company":"映巢室內裝修設計工程有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":57,"status":"未簽合約","region":"待補","designer":"陳秀琪","company":"寶元智造股份有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":59,"status":"","region":"台北","designer":"莊庭緯","company":"霆沃室內裝修設計有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":60,"status":"","region":"台中","designer":"廖佑晟","company":"晟境室內裝修設計有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":61,"status":"","region":"新北","designer":"邱耀儀","company":"若晨室內裝修有限公司","joinedMonth":null,"period":"8月","pending":false},
-  {"number":62,"status":"","region":"台北","designer":"陳雅華","company":"原想創意設計股份有限公司","joinedMonth":null,"period":"8月","pending":false}
+  {"number":1,"status":"","region":"新北","company":"Funz房飾-麗正室內裝修規劃企業","joinedMonth":null,"pending":false},
+  {"number":2,"status":"","region":"台北","company":"回醞空間設計有限公司","joinedMonth":null,"pending":false},
+  {"number":3,"status":"","region":"新北","company":"聖禾空間整合有限公司","joinedMonth":null,"pending":false},
+  {"number":4,"status":"","region":"新竹","company":"若隅室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":5,"status":"","region":"台中","company":"皇悅室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":6,"status":"","region":"台中","company":"室禾室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":7,"status":"","region":"台北","company":"碩謹室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":8,"status":"","region":"台北","company":"沐筑室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":9,"status":"","region":"宜蘭","company":"禾玥室內裝修空間設計","joinedMonth":null,"pending":false},
+  {"number":10,"status":"","region":"高雄","company":"禾朵室內設計工作室","joinedMonth":null,"pending":false},
+  {"number":11,"status":"","region":"台北","company":"念念國際室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":12,"status":"","region":"桃園","company":"宏冠室內裝修⼯程有限公司","joinedMonth":null,"pending":false},
+  {"number":13,"status":"","region":"台北","company":"三點水室內裝修設計工作室","joinedMonth":null,"pending":false},
+  {"number":14,"status":"","region":"台北","company":"渾天室內裝修設計工程有限公司","joinedMonth":null,"pending":false},
+  {"number":15,"status":"","region":"台北","company":"木象室內設計有限公司","joinedMonth":null,"pending":false},
+  {"number":16,"status":"","region":"台北","company":"寬本設計有限公司","joinedMonth":null,"pending":false},
+  {"number":17,"status":"","region":"新竹","company":"藝竹青室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":18,"status":"","region":"台南","company":"本木子室內裝修設計工程有限公司","joinedMonth":null,"pending":false},
+  {"number":19,"status":"","region":"桃園","company":"巧居室內裝修創意製作工程","joinedMonth":null,"pending":false},
+  {"number":20,"status":"資料待補","region":"宜蘭","company":"寬月室內裝修設計股份有限公司","joinedMonth":null,"pending":true},
+  {"number":21,"status":"","region":"台南","company":"里唯室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":22,"status":"","region":"台北","company":"有偶室內裝修股份有限公司","joinedMonth":null,"pending":false},
+  {"number":23,"status":"","region":"高雄","company":"金莎室內裝修工程有限公司","joinedMonth":null,"pending":false},
+  {"number":24,"status":"","region":"新竹","company":"淞雲室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":25,"status":"","region":"桃園","company":"宸石設計室內裝修企業有限公司","joinedMonth":null,"pending":false},
+  {"number":26,"status":"","region":"新北","company":"綠裝舍室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":27,"status":"","region":"桃園","company":"嶼青空間整合工程","joinedMonth":null,"pending":false},
+  {"number":28,"status":"","region":"高雄","company":"澄子室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":29,"status":"","region":"桃園","company":"築序室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":30,"status":"","region":"台南","company":"祈⾀室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":31,"status":"","region":"台中","company":"睛點室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":32,"status":"","region":"台北","company":"原季室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":33,"status":"","region":"桃園","company":"繹芯空間設計室內裝修股份有限公司","joinedMonth":null,"pending":false},
+  {"number":34,"status":"","region":"桃園","company":"執有設計","joinedMonth":null,"pending":false},
+  {"number":35,"status":"","region":"台中","company":"路亞設計室內裝修工作室","joinedMonth":null,"pending":false},
+  {"number":36,"status":"","region":"高雄","company":"方品室內裝修設計工程有限公司","joinedMonth":null,"pending":false},
+  {"number":37,"status":"","region":"高雄","company":"覓蜜營造有限公司","joinedMonth":null,"pending":false},
+  {"number":38,"status":"","region":"台北","company":"朗旭室內裝修工程有限公司","joinedMonth":null,"pending":false},
+  {"number":39,"status":"","region":"台北","company":"禾瑞室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":40,"status":"","region":"台中","company":"唯逸室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":41,"status":"","region":"台中","company":"沐光寓室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":42,"status":"","region":"桃園","company":"寸筑設計室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":43,"status":"","region":"台北","company":"優瑪設計工程有限公司","joinedMonth":null,"pending":false},
+  {"number":44,"status":"","region":"高雄","company":"睿奇創意空間室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":45,"status":"","region":"台中","company":"伊杰室內裝修設計⼯程有限公司","joinedMonth":null,"pending":false},
+  {"number":46,"status":"","region":"台中","company":"尚逸室內裝修設計工程有限公司","joinedMonth":null,"pending":false},
+  {"number":47,"status":"","region":"高雄","company":"哲思室內裝修設計","joinedMonth":null,"pending":false},
+  {"number":48,"status":"","region":"新竹","company":"築硯聯合開發室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":49,"status":"","region":"新竹","company":"幸福構本國際企業股份有限公司","joinedMonth":null,"pending":false},
+  {"number":50,"status":"","region":"新北","company":"濰光設計室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":51,"status":"","region":"高雄","company":"映巢室內裝修設計工程有限公司","joinedMonth":null,"pending":false},
+  {"number":52,"status":"未簽合約","region":"待補","company":"寶元智造股份有限公司","joinedMonth":null,"pending":false},
+  {"number":53,"status":"","region":"台北","company":"霆沃室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":54,"status":"","region":"台中","company":"晟境室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":55,"status":"","region":"新北","company":"若晨室內裝修有限公司","joinedMonth":null,"pending":false},
+  {"number":56,"status":"","region":"台北","company":"原想創意設計股份有限公司","joinedMonth":null,"pending":false},
+  {"number":57,"status":"","region":"待補","company":"暐家室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":58,"status":"","region":"台北","company":"沃目室內裝修設計有限公司","joinedMonth":null,"pending":false}
 ];
 let activeAllianceRegion = "";
 let activeSlide = 0;
@@ -385,6 +387,7 @@ function normalizeRegion(value) {
     .replace(/^臺北市$/, "台北")
     .replace(/^台北市$/, "台北")
     .replace(/^新北市$/, "新北")
+    .replace(/^桃園市$/, "桃園")
     .replace(/^新竹市$/, "新竹")
     .replace(/^新竹縣$/, "新竹")
     .replace(/^高雄市$/, "高雄")
@@ -450,6 +453,7 @@ function renderAlliancePartners() {
 
 function renderLineChart(id, previous, current, color, annotation = null) {
   const target = document.querySelector(`#${id}`);
+  if (!target) return;
   const width = 1100;
   const height = 300;
   const pad = { left: 40, right: 22, top: 38, bottom: 38 };
@@ -615,8 +619,11 @@ async function syncSheet() {
     const parsed = parseCsv(await response.text());
     const dataRows = parsed
       .filter((row) => /^(?:[1-9]|1[0-2])$/.test(String(row[0]).trim()))
-      .slice(0,12);
-    if (dataRows.length !== 12) throw new Error("月份資料不完整");
+      .sort((a, b) => numeric(a[0]) - numeric(b[0]));
+    if (dataRows.length !== 12 || dataRows.some((row, index) =>
+      numeric(row[0]) !== index + 1 || row.length < 22 || numeric(row[17]) <= 0 ||
+      Math.abs(numeric(row[10]) + numeric(row[15]) - numeric(row[21])) > 1
+    ) || !dataRows.some(row => numeric(row[21]) > 0)) throw new Error("月份資料不完整");
     rows = dataRows;
     sheetLastSyncedAt = new Date();
     updateSyncState("sheetSyncState", "業績", sheetLastSyncedAt);
@@ -631,9 +638,12 @@ async function syncSheet() {
     }
     if (allianceResult.status === "fulfilled" && allianceResult.value.ok) {
       const allianceParsed = parseCsv(await allianceResult.value.text());
-      alliancePartners = parseAlliancePartners(allianceParsed);
-      allianceLastSyncedAt = new Date();
-      updateSyncState("allianceSyncState", "聯盟", allianceLastSyncedAt);
+      const partners = parseAlliancePartners(allianceParsed);
+      if (partners.length) {
+        alliancePartners = partners;
+        allianceLastSyncedAt = new Date();
+      }
+      updateSyncState("allianceSyncState", "聯盟", allianceLastSyncedAt, !partners.length);
     } else {
       updateSyncState("allianceSyncState", "聯盟", allianceLastSyncedAt, true);
     }
@@ -669,6 +679,7 @@ document.querySelector("#fullscreenButton").addEventListener("click", async () =
 });
 document.querySelector("#downloadPdfButton").addEventListener("click", downloadWeeklyPdf);
 document.addEventListener("keydown", (event) => {
+  if (event.key === " " && event.target.closest?.("button, a")) return;
   if (["ArrowRight","PageDown"," "].includes(event.key)) { event.preventDefault(); showSlide(activeSlide+1); }
   if (["ArrowLeft","PageUp"].includes(event.key)) { event.preventDefault(); showSlide(activeSlide-1); }
   if (event.key.toLowerCase() === "f") document.querySelector("#fullscreenButton").click();

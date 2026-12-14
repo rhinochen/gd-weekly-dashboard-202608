@@ -98,8 +98,16 @@ function updateOctoberCloseSlide() {
   ]);
 }
 
-function updateNovemberStartSlide() {
-  const row = rows[10] || [];
+function dataStamp(date) {
+  if (!date) return "備份資料 2026/12/14";
+  const formatted = new Intl.DateTimeFormat("zh-TW", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(date);
+  return `同步 ${formatted}`;
+}
+
+function updateDecemberSlide() {
+  const row = rows.find((item) => numeric(item[0]) === 12);
   const certActual = numeric(row[10]);
   const marketingActual = numeric(row[15]);
   const totalActual = numeric(row[21]);
@@ -107,35 +115,23 @@ function updateNovemberStartSlide() {
   const marketingTarget = numeric(row[11]);
   const totalTarget = numeric(row[17]);
   const totalRate = pct(totalActual, totalTarget, 1);
-
-  const nowParts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Taipei",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).formatToParts(new Date());
-  const part = (type) => nowParts.find((item) => item.type === type)?.value || "";
-  const dateEl = document.querySelector("#novReportDate");
-  if (dateEl) dateEl.textContent = `11 月業績｜資料更新 ${part("year")}/${part("month")}/${part("day")}`;
-
-  const totalEl = document.querySelector("#novCurrentTotal");
-  const rateEl = document.querySelector("#novCurrentRate");
-  const certEl = document.querySelector("#novCertCurrent");
-  const marketingEl = document.querySelector("#novMarketingCurrent");
-  const ringEl = document.querySelector("#novProgressRing");
-
-  if (totalEl) totalEl.innerHTML = `${moneyWan1(totalActual)}<small>萬</small>`;
-  if (rateEl) rateEl.textContent = `${totalRate}%`;
-  if (certEl) certEl.innerHTML = `${moneyWan1(certActual)}<small>萬</small>`;
-  if (marketingEl) marketingEl.innerHTML = `${moneyWan1(marketingActual)}<small>萬</small>`;
-  if (ringEl) ringEl.textContent = `${totalRate}%`;
-  update("novTotalTarget", `${moneyWan1(totalTarget)}<small>萬</small>`, true);
-  update("novCertTarget", `${moneyWan1(certTarget)}<small>萬</small>`, true);
-  update("novMarketingTarget", `${moneyWan1(marketingTarget)}<small>萬</small>`, true);
-  update("novStatusText", totalActual > 0 ?
-    (totalActual >= totalTarget ? `超越 11 月目標 ${moneyWan1(totalActual - totalTarget)} 萬` : `距離 11 月目標還差 ${moneyWan1(totalTarget - totalActual)} 萬`) :
-    "本月尚無業績入帳");
-  renderRevenueProgress("novRevenueProgress", [
+  const gap = totalTarget - totalActual;
+  update("decReportDate", `業績表｜${dataStamp(sheetLastSyncedAt)}`);
+  const amounts = {
+    decCurrentTotal: totalActual, decCertCurrent: certActual, decMarketingCurrent: marketingActual,
+    decTotalTarget: totalTarget, decCertTarget: certTarget, decMarketingTarget: marketingTarget
+  };
+  Object.entries(amounts).forEach(([id, amount]) => update(id, `${moneyWan1(amount)}<small>萬</small>`, true));
+  update("decCurrentRate", `${totalRate}%`);
+  update("decProgressRing", `${totalRate}%`);
+  update("decStatusText", gap === 0 ? "已達成 12 月目標" :
+    `${gap > 0 ? "距離 12 月目標尚差" : "超越 12 月目標"} ${moneyWan1(Math.abs(gap))} 萬`);
+  // The public CSV can omit the formula result even when it is present in the workbook.
+  const reportedCases = String(row[2] ?? "").trim();
+  const useSnapshot = !/^\d+$/.test(reportedCases) || !sheetLastSyncedAt;
+  const cases = useSnapshot ? fallbackRows[11][2] : numeric(reportedCases);
+  update("decCases", `認證案件 ${cases} 件${useSnapshot ? "（12/14）" : ""}｜本月目標 ${numeric(row[1])} 件`);
+  renderRevenueProgress("decRevenueProgress", [
     {label:"認證", actual:certActual, target:certTarget, color:"is-gold"},
     {label:"行銷", actual:marketingActual, target:marketingTarget, color:"is-blue"}
   ]);
@@ -152,7 +148,7 @@ function updateAnnualGoalSlide() {
   update("yearGoalActual", money(annualActual), true);
   update("yearGoalTarget", money(ANNUAL_TARGET), true);
   update("yearGoalGap", money(Math.abs(gap)), true);
-  update("yearGoalGapLabel", gap >= 0 ? "距離全年目標尚差" : "已超越全年目標");
+  update("yearGoalGapLabel", gap === 0 ? "已達成全年目標" : gap > 0 ? "距離全年目標尚差" : "已超越全年目標");
   update("decGoalTotal", money(numeric(december[17])), true);
   update("decGoalCert", money(numeric(december[6])), true);
   update("decGoalMarketing", money(numeric(december[11])), true);
@@ -163,10 +159,7 @@ function updateAnnualGoalSlide() {
   }
   const fill = document.getElementById("yearGoalProgressFill");
   if (fill) fill.style.width = `${Math.min(100, Math.max(0, rate))}%`;
-  const date = sheetLastSyncedAt
-    ? new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(sheetLastSyncedAt)
-    : "2026/12/01";
-  update("yearGoalSource", `2026 年度｜${sheetLastSyncedAt ? "業績表同步" : "備份資料"} ${date}`);
+  update("yearGoalSource", `業績表｜${dataStamp(sheetLastSyncedAt)}`);
 }
 
 function updateQuarterDiagnosisSlide() {
@@ -263,29 +256,26 @@ function updateQuarterDiagnosisSlide() {
 function updateAllianceOverviewSlide() {
   const slide = document.querySelector('[data-title="特約版圖"]');
   const meta = slide?.querySelector(".page-meta strong");
-  if (meta) meta.textContent = "11 月進度｜12/01 更新合作名冊";
+  if (meta) meta.textContent = `合作名冊｜${dataStamp(allianceLastSyncedAt)}`;
 
   const roster = alliancePartners.filter((item) => !item.excluded && item.status !== "不列入" && item.company);
   const unsigned = roster.filter((item) => String(item.status || "").includes("未簽"));
   const valid = roster.filter((item) => !String(item.status || "").includes("未簽"));
-  const { joined } = summarizeAllianceMonth(valid, "2026-11");
-  // November additions were confirmed in the November 17 meeting.
-  // Keep this monthly figure separate from the live cumulative company roster.
-  const confirmedNovemberAdditions = 2;
-  const monthlyCount = document.querySelector("#allianceMonthNewCount");
-  const monthlyNote = document.querySelector("#allianceMonthNewNote");
-  if (monthlyCount) {
-    monthlyCount.classList.remove("is-unconfirmed");
-    monthlyCount.innerHTML = `+${confirmedNovemberAdditions}<small>位</small>`;
-  }
-  if (monthlyNote) monthlyNote.textContent = "11/17 週會已確認；完整月份依回簽紀錄核對";
+  const joined = valid.length;
+  // Compare roster counts. The sheet does not specify individual signing dates.
+  const baseline = 55;
+  const change = joined - baseline;
+  update("allianceMonthNewCount", `${change > 0 ? "+" : ""}${change}<small>家</small>`, true);
+  update("allianceMonthNewNote", `12/01 共 ${baseline} 家，尚無逐筆簽約日期`);
   const recentEntries = document.querySelector("#allianceRecentEntries");
-  const recent = [...valid].sort((a,b) => (b.number || 0) - (a.number || 0)).slice(0,2).reverse();
+  const recent = [...valid].sort((a,b) => b.number - a.number).slice(0,2).reverse();
   if (recentEntries) recentEntries.innerHTML = recent.map((item) =>
-    `<li><b>${escapeHtml(item.designer)}</b><span>${escapeHtml(item.company)}</span></li>`).join("");
-  const unsignedNote = document.querySelector("#allianceUnsignedNote");
-  if (unsignedNote) unsignedNote.textContent = unsigned.length ?
-    `另有 ${unsigned.length} 家未簽合約，未列入合作總數` : "合作總數依目前有效名冊同步";
+    `<li><b>${escapeHtml(item.region === "待補" ? "地區待補" : item.region)}</b><span>${escapeHtml(item.company)}</span></li>`).join("");
+  const missing = valid.filter(item => item.region === "待補").length;
+  update("allianceUnsignedNote", [
+    missing ? `合作中有 ${missing} 家地區待補` : "",
+    unsigned.length ? `另 ${unsigned.length} 家未簽約，未計入` : ""
+  ].filter(Boolean).join("｜"));
   const countByRegion = {};
   valid.forEach((item) => {
     const region = item.region || "待補";
@@ -336,70 +326,6 @@ function updateAllianceOverviewSlide() {
       </div>`;
     }).join("");
   }
-}
-
-function updateWeeklyHighlightSlide() {
-  const slide = document.querySelector('[data-title="本週重點"]');
-  if (!slide) return;
-  slide.classList.add("association-weekly-slide", "weekly-december-slide");
-  const meta = slide.querySelector(".page-meta strong");
-  if (meta) meta.textContent = "12/01（二）09:00 週會｜秘書日誌 2026/12/01";
-  const header = slide.querySelector(".weekly-highlight-header");
-  if (header) header.innerHTML = '<div><h2>協會本週重點</h2></div>';
-  const grid = slide.querySelector(".weekly-highlight-grid");
-  if (!grid) return;
-  grid.innerHTML = `
-    <article class="weekly-highlight-card is-gold is-wide craft-lecture-card">
-      <div class="weekly-highlight-top"><span>12/01｜百年日本工藝來台講座</span><b>會員專屬</b></div>
-      <div class="craft-lecture-layout">
-        <div><strong class="weekly-highlight-number">8<small>個名額</small></strong><h3>開放協會會員參加</h3></div>
-        <div>
-          <h3>12/01（二）14:00–16:30</h3>
-          <p class="weekly-highlight-em">TCI研究所｜西堀耕太郎社長</p>
-          <p>日本工藝如何運用於室內裝修</p>
-          <p>國立臺灣工藝研究發展中心<br>臺北當代工藝設計分館7樓多功能會議室</p>
-          <p>臺北市中正區南海路41號</p>
-        </div>
-      </div>
-    </article>
-    <article class="weekly-highlight-card is-green membership-summary-card">
-      <div class="weekly-highlight-top"><span>會員概況</span><b>截至 12/01</b></div>
-      <strong class="weekly-highlight-number">252<small>家</small></strong>
-      <h3>會員人數 283 位</h3>
-      <p class="weekly-highlight-em">個人 221 家｜團體 31 家</p>
-      <p>團體 62 位｜11 月梯次 12 家／14 位</p>
-    </article>
-    <article class="weekly-highlight-card is-blue guangzhou-status-card">
-      <div class="weekly-highlight-top"><span>12/07–10｜廣州設計週</span><b>出團準備</b></div>
-      <strong class="weekly-highlight-number">35<small>位報名</small></strong>
-      <h3>12/09 晚間・灣區設計同盟</h3>
-      <p class="weekly-highlight-em">武哥、政哥主講分享20分鐘</p>
-      <p>3面錦旗＋布條已於11/23送達</p>
-      <p>12/7–8看展｜12/9矩陣縱橫<br>12/10返台</p>
-    </article>
-    <article class="weekly-highlight-card is-green miaoli-status-card">
-      <div class="weekly-highlight-top"><span>11/26–27｜苗栗二日遊</span><b>活動已結束</b></div>
-      <strong class="weekly-highlight-number">19<small>位參與</small></strong>
-      <h3>12/04 統整回饋問卷</h3>
-      <p class="weekly-highlight-em">11/30 已製作問卷</p>
-      <p>寶元紀之丘＋享沐時光</p>
-      <p>一般 $9,800｜會員 $7,000<br>協會補助 $2,800／位</p>
-    </article>
-    <article class="weekly-highlight-card is-gold board-meeting-card">
-      <div class="weekly-highlight-top"><span>理監事會・專款運用</span><b>12/01 待決議</b></div>
-      <strong class="weekly-highlight-number">3.52<small>萬</small></strong>
-      <h3>專款結餘 NT$35,181</h3>
-      <p class="weekly-highlight-em">個人公仔製作提案</p>
-      <p>待12/01最後決議<br>依決議確認後續執行</p>
-    </article>
-  `;
-  let accountingNote = slide.querySelector(".association-accounting-note");
-  if (!accountingNote) {
-    accountingNote = document.createElement("p");
-    accountingNote.className = "association-accounting-note";
-    slide.append(accountingNote);
-  }
-  accountingNote.textContent = "帳務進度｜已處理至11/19，送金單與收據已完成";
 }
 
 function updateAssociationWeeklyEmphasis() {
@@ -538,11 +464,10 @@ renderDashboard = function () {
   }
   updateSeptemberCloseSlide();
   updateOctoberCloseSlide();
-  updateNovemberStartSlide();
+  updateDecemberSlide();
   updateAnnualGoalSlide();
   updateQuarterDiagnosisSlide();
   updateAllianceOverviewSlide();
-  updateWeeklyHighlightSlide();
   updateAssociationWeeklyEmphasis();
 };
 
@@ -572,4 +497,4 @@ document.getElementById("expenseDetailButton")?.addEventListener("click", () => 
 document.getElementById("expenseDetailDialog")?.addEventListener("keydown", (event) => {
   event.stopPropagation();
 });
-status("週報已更新：12/01 週會｜12月目標、年度達成與協會進度");
+status("12 月業績與協會週報｜12/14 更新");
