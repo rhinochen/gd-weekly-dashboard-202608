@@ -497,4 +497,4 @@ document.getElementById("expenseDetailButton")?.addEventListener("click", () => 
 document.getElementById("expenseDetailDialog")?.addEventListener("keydown", (event) => {
   event.stopPropagation();
 });
-status("12 月業績與協會週報｜12/14 更新");
+status("12 月業績與協會週報｜12/15 更新");
