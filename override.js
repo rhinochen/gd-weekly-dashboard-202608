@@ -491,9 +491,7 @@ function prepareReportLayout() {
 prepareReportLayout();
 removeSlidesForWeeklyReport();
 renderDashboard();
-for (const name of ["expenseDetail", "qualityDetail"]) {
-  const dialog = document.getElementById(name + "Dialog");
-  document.getElementById(name + "Button")?.addEventListener("click", () => dialog?.showModal());
-  dialog?.addEventListener("keydown", event => event.stopPropagation());
-}
+const expenseDialog = document.getElementById("expenseDetailDialog");
+document.getElementById("expenseDetailButton")?.addEventListener("click", () => expenseDialog?.showModal());
+expenseDialog?.addEventListener("keydown", event => event.stopPropagation());
 status("12/29 營運週會｜協會日誌截至 12/28");

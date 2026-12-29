@@ -413,7 +413,7 @@
   .annual-goal-track i { background: #007a55 !important; }
 }
 
-/* Secretariat report. Keep the four content pages readable on a projection screen. */
+/* Secretariat report. Keep the content pages readable on a projection screen. */
 .brief-slide { --type: 1.36cqw; --subhead: 1.8cqw; --pad: 1.55cqw; --space: 1.25cqw; }
 .brief-slide :is(h3,h4,p,dl,dd) { margin: 0; }
 .brief-slide :is(p,dl,aside,span) { font-size: var(--type); }
@@ -445,7 +445,15 @@
 .brief-rows > div + div { border-top: 1px solid var(--line); }
 .brief-rows dt { color: var(--accent); font-weight: 750; flex-shrink: 0; line-height: 1.55; }
 .membership-body article > p { font-size: 1.2cqw; }
-.quality-layout { grid-template-columns: 1fr 30%; }
+#ttqs-title span { font: inherit; }
+.quality-cutoff { font-size: inherit; white-space: nowrap; }
+.quality-cutoff::before { content: "｜"; }
+#ttqs-title em { font-style: normal; color: var(--green); white-space: nowrap; }
+.office-layout a.expense-detail-button { text-decoration: none; }
+.quality-layout { grid-template-columns: minmax(0,1fr) 30%; grid-template-rows: minmax(0,1fr); }
+.quality-layout article { border-top: .32cqw solid var(--green); }
+.quality-hero > div:first-child { flex-shrink: 0; }
+.quality-hero p { font-size: 1.32cqw; }
 .quality-layout article { padding: 1.5cqw 2.2cqw; }
 .quality-hero { display: flex; gap: 3.4cqw; align-items: center; }
 .quality-hero span { color: var(--muted); }
@@ -505,7 +513,13 @@
   .membership-body article, .quality-layout article { padding: 16px; gap: 12px; }
   .brief-rows > div { gap: 4px; padding: 8px 0; flex-wrap: wrap; }
   .brief-rows dt { width: 100%; }
+  #ttqs .slide-header { flex-wrap: wrap; }
+  #ttqs .page-meta strong { font-size: 11px; }
+  #ttqs-title .quality-comma, .quality-cutoff::before { display: none; }
+  #ttqs-title .quality-gain, .quality-cutoff { display: block; }
+  .quality-layout article { border-top-width: 3px; }
   .quality-hero { flex-wrap: wrap; gap: 6px; }
+  .quality-hero p { font-size: 14px; }
   .quality-hero h3 { font-size: 19px; }
   .quality-hero strong { font-size: 56px; }
   .score-list { padding: 12px 0; border-radius: 8px; }
@@ -532,6 +546,7 @@
 }
 @media print {
   .brief-slide article, .brief-slide .quality-cert, .brief-slide .score-list, .alliance-month-slide .alliance-kpi-grid section { background: #fff !important; border-color: #8dab9e; }
+  #ttqs-title em { color: #007a55; }
   .brief-slide :is(h4,time,dt,dd,a) { color: #102f25 !important; }
   .brief-slide .expense-detail-button, .quality-cert b { display: none; }
 }
@@ -558,13 +573,6 @@
 .attendance-total { background:var(--panel-2); border:1px solid var(--line); border-radius:.9cqw; padding:1.3cqw 2.3cqw; align-items:center; }
 .attendance-total b { color:var(--gold); font-size:2.05cqw; }
 .attendance-total span:first-child { font-weight:800; }
-.quality-dialog { container-type:inline-size; width:min(70rem,94vw); }
-.quality-dialog .quality-layout { margin-top:1rem; }
-.quality-dialog .quality-layout article { gap:1.15cqw; }
-.quality-dialog .quality-actions p { font-size:max(14px,1.4cqw); }
-.quality-dialog .quality-cert { grid-template-rows:auto auto; }
-.quality-dialog .quality-cert img { height:auto; align-self:center; }
-.quality-dialog .quality-cert span { font-size:max(12px,1.15cqw); flex-wrap:wrap; }
 .january-agenda { grid-template-rows:1.3fr 1.3fr 1fr; gap:1cqw; }
 .january-agenda h3 { font-size:1.72cqw; }
 .january-agenda p { font-size:1.34cqw; line-height:1.65; }
@@ -585,11 +593,9 @@
   .january-agenda h3, .january-agenda article:last-child strong { font-size:18px; }
   .january-agenda p { font-size:14px; }
   .january-agenda aside p { font-size:13px; }
-  .quality-dialog .quality-layout article { gap:14px; }
 }
 @media print {
   .attendance-total { background:white; border-color:#8dab9e; }
   .attendance-grid article { border-top-color:var(--accent) !important; }
   .attendance-grid meter, .attendance-grid meter::-webkit-meter-bar { background:#d8e5df; }
-  .quality-dialog { display:none; }
 }

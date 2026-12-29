@@ -518,7 +518,12 @@ function buildControls() {
     button.addEventListener("click", () => showSlide(index));
     dots.append(button);
   });
-  showSlide(0);
+  showLinkedSlide();
+}
+
+function showLinkedSlide() {
+  const index = slides.findIndex(slide => slide.id && location.hash === "#" + slide.id);
+  showSlide(index < 0 ? 0 : index);
 }
 
 function showSlide(index) {
@@ -530,6 +535,12 @@ function showSlide(index) {
     else dot.removeAttribute("aria-current");
   });
   update("currentSlide", activeSlide + 1);
+  // Keep named slides shareable without adding a history entry for each keypress.
+  const id = slides[activeSlide].id;
+  const hash = id ? "#" + id : "";
+  if (location.hash !== hash && (id || slides.some(s => s.id && "#" + s.id === location.hash))) {
+    history.replaceState(history.state, "", location.pathname + location.search + hash);
+  }
 }
 
 function status(message, warning = false) {
@@ -608,6 +619,8 @@ async function downloadWeeklyPdf() {
   status("請在列印視窗選擇儲存為 PDF");
   window.setTimeout(() => window.print(), 120);
 }
+
+window.addEventListener("hashchange", showLinkedSlide);
 
 window.addEventListener("afterprint", () => {
   document.title = originalTitle;
