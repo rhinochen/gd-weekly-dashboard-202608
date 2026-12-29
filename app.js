@@ -24,7 +24,7 @@ const fallbackRows = [
   ["9",19,12,16,11,22,870000,537100,597355,1092000,616100,400000,236000,580000,253000,951000,"9月",1270000,773100,1177355,1345000,1567100,"1.2339370079"],
   ["10",14,12,16,6,14,420000,242000,496500,710600,500200,400000,128000,20100,644000,649000,"10月",820000,370000,516600,1354600,1149200,"1.4014634146"],
   ["11",17,21,9,17,18,550000,613700,660490,420900,1070900,400000,192400,135000,781000,711500,"11月",950000,806100,795490,1201900,1782400,"1.8762105263"],
-  ["12",36,3,41,26,29,1870000,1047500,1015100,1982470,161000,400000,1265000,1020000,1287000,0,"12月",2270000,2312500,2035100,3269470,161000,"0.0709251101"]
+  ["12",36,11,41,26,29,1870000,1047500,1015100,1982470,538500,400000,1265000,1020000,1287000,72500,"12月",2270000,2312500,2035100,3269470,611000,"0.2691629956"]
 ];
 
 let rows = fallbackRows;
@@ -88,8 +88,10 @@ let alliancePartners = [
   {"number":54,"status":"","region":"台中","company":"晟境室內裝修設計有限公司","joinedMonth":null,"pending":false},
   {"number":55,"status":"","region":"新北","company":"若晨室內裝修有限公司","joinedMonth":null,"pending":false},
   {"number":56,"status":"","region":"台北","company":"原想創意設計股份有限公司","joinedMonth":null,"pending":false},
-  {"number":57,"status":"","region":"待補","company":"暐家室內裝修設計有限公司","joinedMonth":null,"pending":false},
-  {"number":58,"status":"","region":"台北","company":"沃目室內裝修設計有限公司","joinedMonth":null,"pending":false}
+  {"number":57,"status":"","region":"桃園","company":"暐家室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":58,"status":"","region":"台北","company":"沃目室內裝修設計有限公司","joinedMonth":null,"pending":false},
+  {"number":62,"status":"","region":"待補","company":"銘漾","joinedMonth":null,"pending":false},
+  {"number":63,"status":"","region":"高雄","company":"艾舍室內設計","joinedMonth":null,"pending":false}
 ];
 let activeAllianceRegion = "";
 let activeSlide = 0;

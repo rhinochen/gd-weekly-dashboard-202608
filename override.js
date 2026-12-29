@@ -3,10 +3,10 @@ renderLineChart = function (id, previous, current, color, annotation = null) {
   return originalRenderLineChart(id, previous, current, color, id === "casesChart" ? null : annotation);
 };
 
-function moneyWan1(value) {
+function formatRevenueWan(value) {
   return (Number(value || 0) / 10000).toLocaleString("zh-TW", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 1
+    maximumFractionDigits: 2
   });
 }
 
@@ -25,11 +25,11 @@ function renderRevenueProgress(id, entries) {
     const rate = pct(entry.actual, entry.target, 1);
     return `<div class="revenue-progress ${entry.color}">
       <div class="revenue-progress-label"><span>${escapeHtml(entry.label)}</span><strong>${rate}%</strong></div>
-      <div class="revenue-progress-track" role="img" aria-label="${escapeHtml(entry.label)}：實績 ${moneyWan1(entry.actual)} 萬，目標 ${moneyWan1(entry.target)} 萬，達成 ${rate}%">
+      <div class="revenue-progress-track" role="img" aria-label="${escapeHtml(entry.label)}：實績 ${formatRevenueWan(entry.actual)} 萬，目標 ${formatRevenueWan(entry.target)} 萬，達成 ${rate}%">
         <i style="width:${Math.min(100, Math.max(0, rate / scale * 100))}%"></i>
         <b style="left:${100 / scale * 100}%" title="目標 100%"></b>
       </div>
-      <p>實績 ${moneyWan1(entry.actual)} 萬<span>目標 ${moneyWan1(entry.target)} 萬</span></p>
+      <p>實績 ${formatRevenueWan(entry.actual)} 萬<span>目標 ${formatRevenueWan(entry.target)} 萬</span></p>
     </div>`;
   }).join("");
 }
@@ -55,15 +55,15 @@ function updateSeptemberCloseSlide() {
   const setHtml = (id, value) => { const el = document.querySelector("#" + id); if (el) el.innerHTML = value; };
   const setText = (id, value) => { const el = document.querySelector("#" + id); if (el) el.textContent = value; };
 
-  setHtml("sepTotalActual", `${moneyWan1(totalActual)}<small>萬</small>`);
-  setText("sepTotalTargetText", `目標 ${moneyWan1(totalTarget)} 萬｜超標 ${moneyWan1(excess)} 萬`);
+  setHtml("sepTotalActual", `${formatRevenueWan(totalActual)}<small>萬</small>`);
+  setText("sepTotalTargetText", `目標 ${formatRevenueWan(totalTarget)} 萬｜超標 ${formatRevenueWan(excess)} 萬`);
   setText("sepTotalRate", `${totalRate}%`);
-  setHtml("sepCertActual", `${moneyWan1(certActual)}<small>萬</small>`);
-  setText("sepCertTargetText", `目標 ${moneyWan1(certTarget)} 萬｜達成 ${certRate}%`);
-  setHtml("sepMarketingActual", `${moneyWan1(marketingActual)}<small>萬</small>`);
-  setText("sepMarketingTargetText", `目標 ${moneyWan1(marketingTarget)} 萬｜達成 ${marketingRate}%`);
-  setHtml("sepTotalActualCard", `${moneyWan1(totalActual)}<small>萬</small>`);
-  setText("sepTotalRateCard", `${moneyWan1(totalTarget)} 萬目標｜${totalRate}%`);
+  setHtml("sepCertActual", `${formatRevenueWan(certActual)}<small>萬</small>`);
+  setText("sepCertTargetText", `目標 ${formatRevenueWan(certTarget)} 萬｜達成 ${certRate}%`);
+  setHtml("sepMarketingActual", `${formatRevenueWan(marketingActual)}<small>萬</small>`);
+  setText("sepMarketingTargetText", `目標 ${formatRevenueWan(marketingTarget)} 萬｜達成 ${marketingRate}%`);
+  setHtml("sepTotalActualCard", `${formatRevenueWan(totalActual)}<small>萬</small>`);
+  setText("sepTotalRateCard", `${formatRevenueWan(totalTarget)} 萬目標｜${totalRate}%`);
 }
 
 function updateOctoberCloseSlide() {
@@ -84,13 +84,13 @@ function updateOctoberCloseSlide() {
   const setHtml = (id, value) => { const el = document.querySelector("#" + id); if (el) el.innerHTML = value; };
   const setText = (id, value) => { const el = document.querySelector("#" + id); if (el) el.textContent = value; };
 
-  setHtml("octCloseTotalActual", `${moneyWan1(totalActual)}<small>萬</small>`);
-  setText("octCloseTotalTargetText", `目標 ${moneyWan1(totalTarget)} 萬｜超標 ${moneyWan1(excess)} 萬`);
+  setHtml("octCloseTotalActual", `${formatRevenueWan(totalActual)}<small>萬</small>`);
+  setText("octCloseTotalTargetText", `目標 ${formatRevenueWan(totalTarget)} 萬｜超標 ${formatRevenueWan(excess)} 萬`);
   setText("octCloseTotalRate", `${totalRate}%`);
-  setHtml("octCloseCertActual", `${moneyWan1(certActual)}<small>萬</small>`);
-  setText("octCloseCertTargetText", `目標 ${moneyWan1(certTarget)} 萬｜達成 ${certRate}%`);
-  setHtml("octCloseMarketingActual", `${moneyWan1(marketingActual)}<small>萬</small>`);
-  setText("octCloseMarketingTargetText", `目標 ${moneyWan1(marketingTarget)} 萬｜達成 ${marketingRate}%`);
+  setHtml("octCloseCertActual", `${formatRevenueWan(certActual)}<small>萬</small>`);
+  setText("octCloseCertTargetText", `目標 ${formatRevenueWan(certTarget)} 萬｜達成 ${certRate}%`);
+  setHtml("octCloseMarketingActual", `${formatRevenueWan(marketingActual)}<small>萬</small>`);
+  setText("octCloseMarketingTargetText", `目標 ${formatRevenueWan(marketingTarget)} 萬｜達成 ${marketingRate}%`);
   setHtml("octCloseCases", `${cases}<small>件</small>`);
   renderRevenueProgress("octRevenueProgress", [
     {label:"認證", actual:certActual, target:certTarget, color:"is-gold"},
@@ -98,8 +98,8 @@ function updateOctoberCloseSlide() {
   ]);
 }
 
-function dataStamp(date) {
-  if (!date) return "備份資料 2026/12/14";
+function dataStamp(date, backupDate = "2026/12/29") {
+  if (!date) return `備份資料 ${backupDate}`;
   const formatted = new Intl.DateTimeFormat("zh-TW", {
     timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(date);
@@ -121,16 +121,16 @@ function updateDecemberSlide() {
     decCurrentTotal: totalActual, decCertCurrent: certActual, decMarketingCurrent: marketingActual,
     decTotalTarget: totalTarget, decCertTarget: certTarget, decMarketingTarget: marketingTarget
   };
-  Object.entries(amounts).forEach(([id, amount]) => update(id, `${moneyWan1(amount)}<small>萬</small>`, true));
+  Object.entries(amounts).forEach(([id, amount]) => update(id, `${formatRevenueWan(amount)}<small>萬</small>`, true));
   update("decCurrentRate", `${totalRate}%`);
   update("decProgressRing", `${totalRate}%`);
   update("decStatusText", gap === 0 ? "已達成 12 月目標" :
-    `${gap > 0 ? "距離 12 月目標尚差" : "超越 12 月目標"} ${moneyWan1(Math.abs(gap))} 萬`);
+    `${gap > 0 ? "距離 12 月目標尚差" : "超越 12 月目標"} ${formatRevenueWan(Math.abs(gap))} 萬`);
   // The public CSV can omit the formula result even when it is present in the workbook.
   const reportedCases = String(row[2] ?? "").trim();
   const useSnapshot = !/^\d+$/.test(reportedCases) || !sheetLastSyncedAt;
   const cases = useSnapshot ? fallbackRows[11][2] : numeric(reportedCases);
-  update("decCases", `認證案件 ${cases} 件${useSnapshot ? "（12/14）" : ""}｜本月目標 ${numeric(row[1])} 件`);
+  update("decCases", `認證案件 ${cases} 件${useSnapshot ? "（12/29）" : ""}｜本月目標 ${numeric(row[1])} 件`);
   renderRevenueProgress("decRevenueProgress", [
     {label:"認證", actual:certActual, target:certTarget, color:"is-gold"},
     {label:"行銷", actual:marketingActual, target:marketingTarget, color:"is-blue"}
@@ -186,7 +186,7 @@ function updateQuarterDiagnosisSlide() {
               <div class="quarter-bar-line ${y.className}">
                 <span>${y.label}</span>
                 <div class="quarter-track"><i style="width:${Math.max(2,value/maxValue*100)}%"></i></div>
-                <strong>${moneyWan1(value)}${currentNote}</strong>
+                <strong>${formatRevenueWan(value)}${currentNote}</strong>
               </div>`;
           }).join("")}
         </div>
@@ -217,19 +217,19 @@ function updateQuarterDiagnosisSlide() {
       <div class="q1q3-row is-2024">
         <span>2024</span>
         <div class="q1q3-track"><i style="width:100%"></i></div>
-        <strong>${moneyWan1(q1q3_2024)}<small>萬</small></strong>
+        <strong>${formatRevenueWan(q1q3_2024)}<small>萬</small></strong>
         <b>${ratio2024.toFixed(0)}%</b>
       </div>
       <div class="q1q3-row is-2025">
         <span>2025</span>
         <div class="q1q3-track"><i style="width:${ratio2025.toFixed(1)}%"></i></div>
-        <strong>${moneyWan1(q1q3_2025)}<small>萬</small></strong>
+        <strong>${formatRevenueWan(q1q3_2025)}<small>萬</small></strong>
         <b>${ratio2025.toFixed(1)}%</b>
       </div>
       <div class="q1q3-row is-2026">
         <span>2026</span>
         <div class="q1q3-track"><i style="width:${ratio2026.toFixed(1)}%"></i></div>
-        <strong>${moneyWan1(q1q3_2026)}<small>萬</small></strong>
+        <strong>${formatRevenueWan(q1q3_2026)}<small>萬</small></strong>
         <b>${ratio2026.toFixed(1)}%</b>
       </div>
     `;
@@ -243,8 +243,8 @@ function updateQuarterDiagnosisSlide() {
   const total2026 = rows.reduce((sum,row)=>sum+numeric(row[21]),0);
   const certEl = document.querySelector("#annualCert2026");
   const totalEl = document.querySelector("#annualTotal2026");
-  if (certEl) certEl.innerHTML = `${moneyWan1(cert2026)}<small>萬</small>`;
-  if (totalEl) totalEl.innerHTML = `${moneyWan1(total2026)}<small>萬</small>`;
+  if (certEl) certEl.innerHTML = `${formatRevenueWan(cert2026)}<small>萬</small>`;
+  if (totalEl) totalEl.innerHTML = `${formatRevenueWan(total2026)}<small>萬</small>`;
 
   const annualCertBlock = certEl?.closest("section");
   if (annualCertBlock) {
@@ -256,7 +256,7 @@ function updateQuarterDiagnosisSlide() {
 function updateAllianceOverviewSlide() {
   const slide = document.querySelector('[data-title="特約版圖"]');
   const meta = slide?.querySelector(".page-meta strong");
-  if (meta) meta.textContent = `合作名冊｜${dataStamp(allianceLastSyncedAt)}`;
+  if (meta) meta.textContent = `合作名冊｜${dataStamp(allianceLastSyncedAt, "2026/12/28")}`;
 
   const roster = alliancePartners.filter((item) => !item.excluded && item.status !== "不列入" && item.company);
   const unsigned = roster.filter((item) => String(item.status || "").includes("未簽"));
@@ -266,7 +266,7 @@ function updateAllianceOverviewSlide() {
   const baseline = 55;
   const change = joined - baseline;
   update("allianceMonthNewCount", `${change > 0 ? "+" : ""}${change}<small>家</small>`, true);
-  update("allianceMonthNewNote", `12/01 共 ${baseline} 家，尚無逐筆簽約日期`);
+  update("allianceMonthNewNote", `較 12/01 的 ${baseline} 家計算，依合作名冊統計`);
   const recentEntries = document.querySelector("#allianceRecentEntries");
   const recent = [...valid].sort((a,b) => b.number - a.number).slice(0,2).reverse();
   if (recentEntries) recentEntries.innerHTML = recent.map((item) =>
@@ -491,10 +491,9 @@ function prepareReportLayout() {
 prepareReportLayout();
 removeSlidesForWeeklyReport();
 renderDashboard();
-document.getElementById("expenseDetailButton")?.addEventListener("click", () => {
-  document.getElementById("expenseDetailDialog")?.showModal();
-});
-document.getElementById("expenseDetailDialog")?.addEventListener("keydown", (event) => {
-  event.stopPropagation();
-});
-status("12 月業績與協會週報｜12/15 更新");
+for (const name of ["expenseDetail", "qualityDetail"]) {
+  const dialog = document.getElementById(name + "Dialog");
+  document.getElementById(name + "Button")?.addEventListener("click", () => dialog?.showModal());
+  dialog?.addEventListener("keydown", event => event.stopPropagation());
+}
+status("12/29 營運週會｜協會日誌截至 12/28");

@@ -535,3 +535,61 @@
   .brief-slide :is(h4,time,dt,dd,a) { color: #102f25 !important; }
   .brief-slide .expense-detail-button, .quality-cert b { display: none; }
 }
+
+/* December attendance and 2027 event schedule */
+.attendance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); flex:1; min-height:0; gap:var(--space); }
+.attendance-grid article {
+  display:flex; flex-direction:column; justify-content:space-between; padding:2cqw 2.3cqw;
+  border-top:.35cqw solid var(--accent); gap:.7cqw;
+}
+.attendance-grid time { font-size:1.38cqw; font-weight:700; color:var(--accent); }
+.attendance-grid h3 { font-size:2.05cqw; }
+.attendance-score, .attendance-count, .attendance-total { display:flex; justify-content:space-between; align-items:baseline; }
+.attendance-score { margin-top:.8cqw; }
+.attendance-score strong { font-size:7.25cqw; letter-spacing:-.04em; line-height:1.15; color:var(--accent); }
+.attendance-score span, .attendance-count span { color:var(--muted); }
+.attendance-count b { font-size:1.7cqw; }
+.attendance-count span, .attendance-total span { font-size:1.5cqw; }
+.attendance-grid meter { display:block; width:100%; height:1cqw; border:0; border-radius:1cqw; background:#21463d; appearance:none; }
+.attendance-grid meter::-webkit-meter-bar { background:#21463d; border:0; border-radius:1cqw; height:100%; }
+.attendance-grid meter::-webkit-meter-optimum-value { background:var(--accent); border-radius:1cqw; }
+.attendance-grid meter::-moz-meter-bar { background:var(--accent); border-radius:1cqw; }
+.attendance-grid p { padding-top:1.15cqw; margin-top:.6cqw; border-top:1px solid var(--line); }
+.attendance-total { background:var(--panel-2); border:1px solid var(--line); border-radius:.9cqw; padding:1.3cqw 2.3cqw; align-items:center; }
+.attendance-total b { color:var(--gold); font-size:2.05cqw; }
+.attendance-total span:first-child { font-weight:800; }
+.quality-dialog { container-type:inline-size; width:min(70rem,94vw); }
+.quality-dialog .quality-layout { margin-top:1rem; }
+.quality-dialog .quality-layout article { gap:1.15cqw; }
+.quality-dialog .quality-actions p { font-size:max(14px,1.4cqw); }
+.quality-dialog .quality-cert { grid-template-rows:auto auto; }
+.quality-dialog .quality-cert img { height:auto; align-self:center; }
+.quality-dialog .quality-cert span { font-size:max(12px,1.15cqw); flex-wrap:wrap; }
+.january-agenda { grid-template-rows:1.3fr 1.3fr 1fr; gap:1cqw; }
+.january-agenda h3 { font-size:1.72cqw; }
+.january-agenda p { font-size:1.34cqw; line-height:1.65; }
+.january-agenda aside p { font-size:1.23cqw; }
+.january-agenda article:last-child strong { font-size:2.1cqw; }
+@media screen and (max-aspect-ratio: 1/1) {
+  .attendance-grid { grid-template-columns:1fr; }
+  .attendance-grid article { gap:10px; padding:18px; border-top-width:3px; }
+  .attendance-grid time, .attendance-count span, .attendance-total span { font-size:14px; }
+  .attendance-grid h3 { font-size:19px; }
+  .attendance-score strong { font-size:54px; }
+  .attendance-grid meter { height:9px; }
+  .attendance-count b { font-size:17px; }
+  .attendance-grid p { padding-top:12px; }
+  .attendance-total { display:grid; gap:7px; padding:16px; border-radius:12px; }
+  .attendance-total b { font-size:19px; }
+  .january-agenda { grid-template-rows:auto; gap:12px; }
+  .january-agenda h3, .january-agenda article:last-child strong { font-size:18px; }
+  .january-agenda p { font-size:14px; }
+  .january-agenda aside p { font-size:13px; }
+  .quality-dialog .quality-layout article { gap:14px; }
+}
+@media print {
+  .attendance-total { background:white; border-color:#8dab9e; }
+  .attendance-grid article { border-top-color:var(--accent) !important; }
+  .attendance-grid meter, .attendance-grid meter::-webkit-meter-bar { background:#d8e5df; }
+  .quality-dialog { display:none; }
+}
